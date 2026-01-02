@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Resume</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2f5;
+  padding: 20px;
+}
+h1 {
+  text-align: center;
+}
+.container {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.form, .resume {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .form, .resume { width: 48%; }
+}
+input, textarea, select {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+button {
+  width: 100%;
+  padding: 10px;
+  background: #0d6efd;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.resume-name {
+  font-size: 28px;
+  font-weight: bold;
+}
+.contact {
+  color: #555;
+}
+.resume h2 {
+  border-bottom: 2px solid #0d6efd;
+  padding-bottom: 4px;
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .resume, .resume * {
+    visibility: visible;
+  }
+  .resume {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Smart Resume Builder</h1>
+
+<div class="container">
+
+<!-- FORM -->
+<div class="form">
+  <h2>Enter Details</h2>
+
+  <select id="lang">
+    <option value="en">English</option>
+    <option value="hi">Hindi</option>
+  </select>
+
+  <select id="listType">
+    <option value="ul">Bullets (•)</option>
+    <option value="ol">Numbering (1,2,3)</option>
+  </select>
+
+  <input id="name" placeholder="Full Name">
+  <input id="mobile" placeholder="Mobile Number">
+  <input id="email" placeholder="Email">
+
+  <textarea id="objective" placeholder="Career Objective"></textarea>
+  <textarea id="education" placeholder="Education (each line new bullet)"></textarea>
+  <textarea id="skills" placeholder="Skills (each line new bullet)"></textarea>
+  <textarea id="experience" placeholder="Experience (each line new bullet)"></textarea>
+
+  <button onclick="generate()">Generate Resume</button>
+  <button onclick="window.print()">Download PDF</button>
+</div>
+
+<!-- RESUME -->
+<div class="resume">
+  <div class="resume-name" id="rname">Your Name</div>
+  <div class="contact" id="rcontact">Mobile | Email</div>
+
+  <h2 id="objTitle">Career Objective</h2>
+  <p id="robjective"></p>
+
+  <h2 id="eduTitle">Education</h2>
+  <div id="reducation"></div>
+
+  <h2 id="skillTitle">Skills</h2>
+  <div id="rskills"></div>
+
+  <h2 id="expTitle">Experience</h2>
+  <div id="rexperience"></div>
+</div>
+
+</div>
+
+<script>
+function makeList(text) {
+  const type = document.getElementById("listType").value;
+  const lines = text.split("\n");
+  let html = type === "ol" ? "<ol>" : "<ul>";
+
+  lines.forEach(line => {
+    if (line.trim() !== "") {
+      html += "<li>" + line.trim() + "</li>";
+    }
+  });
+
+  html += type === "ol" ? "</ol>" : "</ul>";
+  return html;
+}
+
+function generate() {
+  const lang = document.getElementById("lang").value;
+
+  const titles = {
+    en: ["Career Objective","Education","Skills","Experience"],
+    hi: ["करियर उद्देश्य","शिक्षा","कौशल","अनुभव"]
+  };
+
+  document.getElementById("objTitle").innerText = titles[lang][0];
+  document.getElementById("eduTitle").innerText = titles[lang][1];
+  document.getElementById("skillTitle").innerText = titles[lang][2];
+  document.getElementById("expTitle").innerText = titles[lang][3];
+
+  document.getElementById("rname").innerText =
+    document.getElementById("name").value;
+
+  document.getElementById("rcontact").innerText =
+    document.getElementById("mobile").value + " | " +
+    document.getElementById("email").value;
+
+  document.getElementById("robjective").innerText =
+    document.getElementById("objective").value;
+
+  document.getElementById("reducation").innerHTML =
+    makeList(document.getElementById("education").value);
+
+  document.getElementById("rskills").innerHTML =
+    makeList(document.getElementById("skills").value);
+
+  document.getElementById("rexperience").innerHTML =
+    makeList(document.getElementById("experience").value);
+}
+</script>
+
+</body>
+</html>
